@@ -1,0 +1,5 @@
+# PowerShell / generated artifacts
+guard.log
+guard_state.txt
+guard_err.txt
+*.reg
