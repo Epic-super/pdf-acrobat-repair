@@ -8,7 +8,7 @@
     2) 清空会话恢复队列，归一化正常退出标志
     3) 关闭 2D 硬件加速（图纸类 PDF 渲染卡死诱因）
     4) 重启托盘
-    5) 默认安装防复发守护（计划任务每 3 分钟检查一次）
+    5) 默认安装防复发守护（计划任务每 1 分钟检查一次）
     参数 -NoGuard 可跳过安装守护，-Uninstall 可卸载守护。
 #>
 param(
@@ -43,8 +43,8 @@ function Install-Guard {
     $content = [IO.File]::ReadAllText($check, [Text.Encoding]::UTF8)
     [IO.File]::WriteAllText($check, $content, (New-Object Text.UTF8Encoding($true)))
     $cmd = 'powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "{0}"' -f $check
-    schtasks /Create /TN $task /TR $cmd /SC MINUTE /MO 3 /F | Out-Null
-    Write-Host '[OK] 防复发守护已安装（每 3 分钟自动检查）'
+    schtasks /Create /TN $task /TR $cmd /SC MINUTE /MO 1 /F | Out-Null
+    Write-Host '[OK] 防复发守护已安装（每 1 分钟自动检查）'
 }
 
 if ($Uninstall) {
