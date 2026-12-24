@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Acrobat guard v9 - one-shot check, invoked every 1 minute by Task Scheduler.
+    Acrobat guard v8 - one-shot check, invoked every 3 minutes by Task Scheduler.
 
 .DESCRIPTION
     No long-lived process: each invocation checks once and exits. This makes it
@@ -8,7 +8,7 @@
     (v7 died silently after 09:24 and left the machine unprotected for hours).
 
     State counters persist in guard_state.txt so "consecutive ticks" semantics
-    survive across invocations. Seven layers from v7 are preserved.
+    survive across invocations. Six layers from v7 are preserved.
 #>
 
 $dir      = 'C:\Users\JS20250721\AppData\Local\AcrobatGuard'
@@ -16,8 +16,8 @@ $log      = Join-Path $dir 'guard.log'
 $stateFile = Join-Path $dir 'guard_state.txt'
 $sm       = 'HKCU:\Software\Adobe\Adobe Acrobat\DC\SessionManagement'
 $tray     = 'C:\Program Files (x86)\Adobe\Acrobat DC\Acrobat\acrotray.exe'
-$killThreshold   = 2
-$shellThreshold  = 2
+$killThreshold   = 1
+$shellThreshold  = 1
 $maxUptimeMin    = 15
 $maxTabs         = 10
 
