@@ -48,6 +48,14 @@ function Reset-Acrobat($reason) {
     Write-GuardLog ("RECYCLE ($reason): killing Acrobat, clearing session, restarting tray")
     Get-Process -Name Acrobat, AcroCEF -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 2
+    $survivors = @(Get-Process -Name Acrobat -ErrorAction SilentlyContinue)
+    if ($survivors.Count -gt 0) {
+        # ELEVATED / protected process: normal user has no permission to kill it.
+        # Do not spin restarting tray every minute; log a clear actionable hint.
+        Write-GuardLog ("ELEVATED PROCESS NOT KILLABLE (PID {0}) - run an elevated PowerShell: Stop-Process -Id {0} -Force" -f ($survivors[0].Id))
+        Write-Counters 0 0
+        return
+    }
     [void](Clear-Session)
     if (Test-Path $tray) { Start-Process $tray -ErrorAction SilentlyContinue }
     Write-Counters 0 0

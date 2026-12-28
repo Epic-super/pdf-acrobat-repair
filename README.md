@@ -91,7 +91,7 @@ schtasks /Query /TN "AcrobatGuard" /FO LIST     # 守护是否在线
 Get-Content "$env:LOCALAPPDATA\AcrobatGuard\guard.log" -Tail 20
 ```
 
-### 注意事项
+### 提权进程（Autodesk 等安装程序）`n`n某些安装程序会以管理员权限打开 Acrobat（如 `installHelp.pdf`），普通权限的守护杀不掉它，会在日志写 `ELEVATED PROCESS NOT KILLABLE`。此时以管理员身份运行 PowerShell 执行 `Stop-Process -Id <PID> -Force` 即可。`n`n### 注意事项
 
 - 关闭 Acrobat 建议点窗口 `×`，少用任务管理器强杀（强杀会重新写污染标志，守护会兜底）。
 - 若每天要批量打开大量图纸，考虑把 `.pdf` 默认程序改为 Edge（设置 → 应用 → 默认应用），Acrobat 留作编辑用，可彻底绕开单实例劣化。
