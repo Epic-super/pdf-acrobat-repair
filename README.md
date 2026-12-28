@@ -66,9 +66,9 @@ powershell -ExecutionPolicy Bypass -File .\fix.ps1
 
 1. 仅在 Acrobat 未运行时归一化 `bNormalExit`（正常运行时它会被写成 0，属正常现象，绝不据此杀进程）
 2. 空闲时清理 `cWindowsCurrent` / `cWindowsPrev` 标签
-4. 空闲且运行时长 ≥ 30 分钟 → 询问
-5. 无窗口空壳/多进程持续 2 分钟 → 询问
-6. 空闲且标签堆积 ≥ 15 → 询问
+3. 空闲且运行时长 ≥ 30 分钟 → 询问
+4. 无窗口空壳/多进程持续 2 分钟 → 询问
+5. 空闲且标签堆积 ≥ 15 → 询问
 
 空壳/多进程连续计数持久化在 `%LOCALAPPDATA%\AcrobatGuard\guard_state.txt`。
 
